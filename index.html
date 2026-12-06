@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FDF6EC" />
+  <title>【Tempo House 獨家】包子專屬女友交往 99 天滿意度調查表</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FDF6EC;
+      --paper-card: #FFFDF9;
+      --text-brown: #5C4033;
+      --text-muted: #8A6B5C;
+      --accent-pink: #FF8FA3;
+      --accent-coral: #FF6B86;
+      --border-warm: #EED9C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F3E6D8;
+      color: var(--text-brown);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* 手機版 App 主容器 */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#F5DFD6 1.2px, transparent 1.2px),
+        radial-gradient(#F9ECE4 1.2px, var(--bg-cream) 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 42px rgba(92, 64, 51, 0.14);
+      overflow-x: hidden;
+    }
+
+    .vine-border {
+      background: linear-gradient(90deg, #FFE4E9 0%, #FFF1E6 50%, #FFE4E9 100%);
+      border-bottom: 2px dashed #F4B5C2;
+    }
+
+    .vine-border-bottom {
+      background: linear-gradient(90deg, #FFE4E9 0%, #FFF1E6 50%, #FFE4E9 100%);
+      border-top: 2px dashed #F4B5C2;
+    }
+
+    /* 畫面切換動畫 */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 14px 16px 24px;
+      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== 草地散步互動舞台 ==================== */
+    .grass-stage {
+      background: linear-gradient(180deg, #F3FAEE 0%, #E4F4DC 72%, #BCE0AA 73%, #A3D18E 100%);
+      border: 2px solid #D3E6C8;
+      border-radius: 22px;
+      height: 122px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -4px 0 rgba(133, 184, 112, 0.35), 0 4px 12px rgba(92, 64, 51, 0.06);
+    }
+
+    .walker-wrapper {
+      position: absolute;
+      bottom: 6px;
+      left: 12px;
+      width: 96px;
+      height: 84px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      will-change: transform;
+      z-index: 10;
+    }
+
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes turnFrontPop {
+      0% { transform: scale(0.92) translateY(0); }
+      35% { transform: scale(1.1) translateY(-8px); }
+      70% { transform: scale(0.98) translateY(-2px); }
+      100% { transform: scale(1.03) translateY(0); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes leafWave {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    .walker-bob {
+      animation: walkBob 0.58s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .walker-wrapper.is-paused .walker-bob {
+      animation: turnFrontPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .eye-blink {
+      transform-origin: center;
+      animation: blinkEyes 3.8s infinite;
+    }
+
+    .leaf-sway {
+      transform-origin: bottom center;
+      animation: leafWave 2.2s ease-in-out infinite;
+    }
+
+    /* 龍貓對話小氣泡 */
+    .speech-bubble {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 20px);
+      width: max-content;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #FF9EB1;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #5C4033;
+      box-shadow: 0 4px 12px rgba(255, 107, 134, 0.22);
+      text-align: center;
+      white-space: normal;
+      word-break: keep-all;
+      line-height: 1.35;
+      z-index: 20;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .speech-bubble.highlight {
+      background: #FFF0F3;
+      border-color: #FF6B86;
+      color: #D83A56;
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    /* ==================== 拍立得回憶相框 ==================== */
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 2px solid #EED9C8;
+      border-radius: 18px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 6px 18px rgba(92, 64, 51, 0.08);
+      position: relative;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 18px;
+      background: rgba(255, 182, 193, 0.65);
+      border-left: 2px dotted rgba(255, 255, 255, 0.8);
+      border-right: 2px dotted rgba(255, 255, 255, 0.8);
+      z-index: 5;
+      border-radius: 3px;
+    }
+
+    /* ==================== 選項按鈕 ==================== */
+    .option-card {
+      background: var(--paper-card);
+      border: 2px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      box-shadow: 0 3px 0 rgba(238, 217, 200, 0.8);
+      width: 100%;
+    }
+
+    .option-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(238, 217, 200, 0.8);
+    }
+
+    .option-card.selected {
+      background: #FFF0F3;
+      border-color: var(--accent-pink);
+      box-shadow: 0 4px 14px rgba(255, 143, 163, 0.25);
+    }
+
+    .option-badge {
+      flex-shrink: 0;
+      width: 27px;
+      height: 27px;
+      border-radius: 999px;
+      background: #F6EAE0;
+      color: var(--text-brown);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .option-card.selected .option-badge {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+    }
+
+    /* 主次按鈕 */
+    .btn-primary {
+      background: linear-gradient(135deg, #FF94A8 0%, #FF6B86 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 13px 22px;
+      box-shadow: 0 6px 18px rgba(255, 107, 134, 0.35);
+      transition: transform 0.16s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-weight: 800;
+      border: 2px solid var(--border-warm);
+      border-radius: 999px;
+      padding: 11px 18px;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:active {
+      background: #F9EFE6;
+      transform: scale(0.97);
+    }
+
+    /* 簽名板 */
+    .signature-box {
+      background: #FFFFFF;
+      border: 2.5px dashed #E2C5B4;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* 認證書樣式 */
+    .certificate-frame {
+      background: #FFFDF9;
+      border: 3px solid #E7C4B2;
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(92, 64, 51, 0.12);
+    }
+
+    .certificate-inner {
+      border: 1.5px dashed #F4B5C2;
+      border-radius: 18px;
+    }
+
+    .official-stamp {
+      border: 2.5px solid #E8536B;
+      color: #E8536B;
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 1px;
+      transform: rotate(-8deg);
+      display: inline-block;
+      background: rgba(255, 238, 242, 0.8);
+    }
+
+    /* 飄浮愛心與粒子特效 */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      animation: floatSparkle 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatSparkle {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: translate(-50%, -55px) scale(1.15) rotate(12deg); }
+      100% { opacity: 0; transform: translate(-50%, -115px) scale(0.85) rotate(-10deg); }
+    }
+
+    /* 甜蜜回饋彈窗 Toast */
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      width: calc(100% - 28px);
+      max-width: 448px;
+      background: #5C4033;
+      color: #FFFDF9;
+      padding: 12px 16px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(92, 64, 51, 0.28);
+      z-index: 9995;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部甜蜜提示框 -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toastIcon" class="text-xl flex-shrink-0">💖</span>
+    <span id="toastText" class="font-bold"></span>
+  </div>
+
+  <!-- 隱藏的單張照片更換上傳器 -->
+  <input id="singlePhotoInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- 手機版 App 主框架 -->
+  <main class="app-shell">
+
+    <!-- 頂部藤蔓愛心裝飾條 -->
+    <header class="vine-border px-3.5 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1 text-xs font-black tracking-wide text-[#C9586C]">
+        <span>♥</span>
+        <span>TEMPO HOUSE 獨家</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-extrabold text-[#8A6B5C] bg-white/90 px-2 py-0.5 rounded-full border border-[#EED9C8]">
+          ✨ 滑動螢幕畫愛心
+        </span>
+        <span class="text-[11px] font-black text-[#FF6B86] bg-[#FFE8ED] px-2 py-0.5 rounded-full">
+          DAY 99
+        </span>
+      </div>
+    </header>
+
+    <!-- ==================== 常駐草地互動散步舞台：龍貓捧著小包子走來走去 ==================== -->
+    <section aria-label="龍貓捧著包子散步互動區" class="px-4 pt-2.5 pb-1">
+      <div id="grassStage" class="grass-stage">
+        <!-- 置中對話氣泡 -->
+        <div id="petSpeechBubble" class="speech-bubble">
+          點點散步中的龍貓！他正捧著包子呢 🥟💕
+        </div>
+
+        <!-- 背景小雲朵與草地小花 -->
+        <div class="absolute top-2.5 left-3 text-xs opacity-70 pointer-events-none select-none">☁️</div>
+        <div class="absolute top-3 right-3 text-xs opacity-70 pointer-events-none select-none">🌸</div>
+        <div class="absolute bottom-1.5 left-5 text-[11px] pointer-events-none select-none">🌼</div>
+        <div class="absolute bottom-2 left-1/2 text-[11px] pointer-events-none select-none">🍀</div>
+        <div class="absolute bottom-1.5 right-6 text-[11px] pointer-events-none select-none">🌷</div>
+
+        <!-- 走來走去的龍貓捧包子角色 -->
+        <div id="totoroWalker" class="walker-wrapper" role="button" tabindex="0" aria-label="點一下龍貓讓他轉頭冒愛心">
+          <div id="walkerBob" class="walker-bob">
+            <!-- 狀態 A：側面走路（龍貓雙手捧著戴蝴蝶結的軟萌小包子） -->
+            <svg id="svgWalkSide" width="96" height="84" viewBox="0 0 130 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="leaf-sway">
+                <path d="M52 24V13" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M34 15C42 7 62 7 70 15C62 19 42 19 34 15Z" fill="#7BC47F" stroke="#5C4033" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <path d="M40 33L35 17L48 29Z" fill="#8C8784" stroke="#5C4033" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M56 32L55 16L64 29Z" fill="#7A7572" stroke="#5C4033" stroke-width="2.2" stroke-linejoin="round"/>
+              <ellipse cx="22" cy="86" rx="8" ry="6" fill="#7A7572" stroke="#5C4033" stroke-width="2.2"/>
+              <path d="M26 76C26 47 38 29 54 29C70 29 80 47 80 76C80 96 69 104 53 104C37 104 26 96 26 76Z" fill="#8C8784" stroke="#5C4033" stroke-width="2.5"/>
+              <path d="M58 55C72 55 80 67 80 82C80 95 70 103 57 103C52 103 49 95 49 82C49 67 52 55 58 55Z" fill="#FAF2E4"/>
+              <path d="M62 72L66 69L70 72M64 81L68 78L72 81" stroke="#8C8784" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="44" cy="105" rx="7" ry="4" fill="#7A7572" stroke="#5C4033" stroke-width="2"/>
+              <ellipse cx="63" cy="105" rx="7" ry="4" fill="#8C8784" stroke="#5C4033" stroke-width="2"/>
+              <g class="eye-blink">
+                <circle cx="66" cy="44" r="4.5" fill="#FFFFFF" stroke="#5C4033" stroke-width="1.9"/>
+                <circle cx="67.5" cy="44" r="2.2" fill="#5C4033"/>
+              </g>
+              <ellipse cx="77" cy="46" rx="2.6" ry="1.8" fill="#5C4033"/>
+              <path d="M66 52C70 55 74 54 76 52" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="62" cy="50" rx="3.8" ry="2.2" fill="#FF8FA3" opacity="0.75"/>
+              <!-- 被捧在懷裡的超萌軟糯小包子 -->
+              <g transform="translate(76, 48)">
+                <path d="M4 30C4 14 13 6 24 6C35 6 44 14 44 30C44 40 37 44 24 44C11 44 4 40 4 30Z" fill="#FFFDF9" stroke="#5C4033" stroke-width="2.3"/>
+                <path d="M24 5C24 5 19 0 16 2C14 3.5 15 7 19 7.5C21.5 7.8 24 5 24 5Z" fill="#FF8FA3" stroke="#5C4033" stroke-width="1.6"/>
+                <path d="M24 5C24 5 29 0 32 2C34 3.5 33 7 29 7.5C26.5 7.8 24 5 24 5Z" fill="#FF8FA3" stroke="#5C4033" stroke-width="1.6"/>
+                <circle cx="17" cy="23" r="2.6" fill="#5C4033"/>
+                <circle cx="16.2" cy="22" r="0.9" fill="#FFFFFF"/>
+                <circle cx="31" cy="23" r="2.6" fill="#5C4033"/>
+                <circle cx="30.2" cy="22" r="0.9" fill="#FFFFFF"/>
+                <ellipse cx="12" cy="27" rx="3.2" ry="1.8" fill="#FF8FA3" opacity="0.8"/>
+                <ellipse cx="36" cy="27" rx="3.2" ry="1.8" fill="#FF8FA3" opacity="0.8"/>
+                <path d="M21 26C22.5 28 23.5 28 24 26.5C24.5 28 25.5 28 27 26" stroke="#5C4033" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M56 66C66 72 78 72 86 68" stroke="#5C4033" stroke-width="6" stroke-linecap="round"/>
+              <path d="M56 66C66 72 78 72 86 68" stroke="#8C8784" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- 狀態 B：被點到後「轉頭正面朝向螢幕」、害羞臉紅捧包子冒愛心 -->
+            <svg id="svgTurnFront" class="hidden" width="96" height="84" viewBox="0 0 120 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="leaf-sway">
+                <path d="M60 22V11" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M40 13C48 5 72 5 80 13C72 17 48 17 40 13Z" fill="#7BC47F" stroke="#5C4033" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <path d="M40 33L34 16L48 28Z" fill="#8C8784" stroke="#5C4033" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M80 33L86 16L72 28Z" fill="#8C8784" stroke="#5C4033" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M28 76C28 46 41 28 60 28C79 28 92 46 92 76C92 96 80 104 60 104C40 104 28 96 28 76Z" fill="#8C8784" stroke="#5C4033" stroke-width="2.5"/>
+              <ellipse cx="60" cy="79" rx="23" ry="20" fill="#FAF2E4"/>
+              <path d="M43 44C45 40 49 40 51 44" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M69 44C71 40 75 40 77 44" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="60" cy="46" rx="3" ry="2" fill="#5C4033"/>
+              <path d="M51 51C55 56 65 56 69 51" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="38" cy="49" rx="5.5" ry="3.2" fill="#FF6B86" opacity="0.85"/>
+              <ellipse cx="82" cy="49" rx="5.5" ry="3.2" fill="#FF6B86" opacity="0.85"/>
+              <g transform="translate(36, 56)">
+                <path d="M4 28C4 13 13 5 24 5C35 5 44 13 44 28C44 38 37 42 24 42C11 42 4 38 4 28Z" fill="#FFFDF9" stroke="#5C4033" stroke-width="2.3"/>
+                <path d="M24 4C24 4 19 -1 16 1C14 2.5 15 6 19 6.5C21.5 6.8 24 4 24 4Z" fill="#FF8FA3" stroke="#5C4033" stroke-width="1.6"/>
+                <path d="M24 4C24 4 29 -1 32 1C34 2.5 33 6 29 6.5C26.5 6.8 24 4 24 4Z" fill="#FF8FA3" stroke="#5C4033" stroke-width="1.6"/>
+                <path d="M14 21C15.5 18.5 18.5 18.5 20 21" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+                <path d="M28 21C29.5 18.5 32.5 18.5 34 21" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="12" cy="25" rx="3.5" ry="2" fill="#FF6B86" opacity="0.85"/>
+                <ellipse cx="36" cy="25" rx="3.5" ry="2" fill="#FF6B86" opacity="0.85"/>
+                <path d="M21 25C22.5 27 23.5 27 24 25.5C24.5 27 25.5 27 27 25" stroke="#5C4033" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <path d="M32 68C36 74 41 76 45 75" stroke="#5C4033" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M88 68C84 74 79 76 75 75" stroke="#5C4033" stroke-width="2.6" stroke-linecap="round"/>
+              <text x="16" y="34" font-size="14">💖</text>
+              <text x="90" y="34" font-size="14">💕</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 1：封面歡迎頁 + 多張合照一鍵匯入 ==================== -->
+    <section id="screenWelcome" class="screen active justify-between">
+      <div class="space-y-3.5">
+        <div class="bg-[#FFFDF9] border-2 border-[#EED9C8] rounded-3xl p-4 shadow-sm text-center relative">
+          <span class="inline-block bg-[#FFE8ED] text-[#E6556B] text-xs font-black px-3 py-1 rounded-full mb-2 tracking-wide">
+            【Tempo House 獨家】
+          </span>
+          <h1 class="text-[22px] font-black text-[#5C4033] leading-snug tracking-tight">
+            包子專屬女友交往<br />
+            <span class="text-[#FF6B86] text-3xl">99 天</span> 滿意度調查表
+          </h1>
+
+          <div class="mt-3 bg-[#FDF5EC] border border-dashed border-[#E3CBB8] rounded-2xl p-3 text-left">
+            <div class="flex items-center gap-1.5 text-xs font-black text-[#B86B4B] mb-0.5">
+              <span>📋</span>
+              <span>填表說明</span>
+            </div>
+            <p class="text-[13px] text-[#5C4033] leading-relaxed font-bold">
+              本問卷為單選題，請包子考官隨心勾選。本問卷最終解釋權歸陳波波所有！
+            </p>
+          </div>
+        </div>
+
+        <!-- 封面拍立得相框 + 一鍵匯入多張合照 -->
+        <div class="polaroid-card">
+          <div class="polaroid-tape"></div>
+          <div id="welcomePhotoBox" class="relative rounded-xl overflow-hidden bg-[#FDF5EC] border border-[#F2DFD0] h-44 flex flex-col items-center justify-center text-center p-3 cursor-pointer" title="點擊放上封面合照">
+            <img id="welcomePhotoImg" src="" alt="封面甜蜜合照" class="hidden w-full h-full object-cover absolute inset-0" />
+            <div id="welcomePhotoPlaceholder" class="flex flex-col items-center">
+              <div class="text-3xl mb-1">💑📸</div>
+              <div class="text-xs font-black text-[#5C4033]">點擊放上我們甜蜜合照 💕</div>
+              <div class="text-[11px] font-bold text-[#8A6B5C] mt-0.5">或點右下角一次匯入多張合照自動分配每一頁！</div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-[#5C4033] truncate">
+              ♥ 2026.12.07 Tempo House 紀念
+            </span>
+            <label for="batchPhotoInput" class="flex-shrink-0 bg-[#FFE8ED] text-[#D84A63] hover:bg-[#FFD8E0] text-xs font-black px-3 py-1.5 rounded-full cursor-pointer active:scale-95 transition flex items-center gap-1">
+              <span>📸</span>
+              <span id="batchUploadBtnText">一鍵匯入多張合照</span>
+            </label>
+            <input id="batchPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+          <div id="photoCountBadge" class="hidden mt-1.5 text-[11px] font-bold text-[#C9586C] bg-[#FFF4F6] px-2.5 py-1 rounded-lg text-center">
+            ✨ 已載入甜蜜合照並自動分配到每一頁拍立得！
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col items-center gap-2">
+        <button id="btnStart" type="button" class="btn-primary w-full text-lg flex items-center justify-center gap-2">
+          <span>開始受檢 💖</span>
+        </button>
+        <p class="text-[11px] text-[#8A6B5C] font-bold">
+          考官：包子 ｜ 受檢人：陳波波 ｜ 2026.12.07
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 2：互動 5 題作答區 ==================== -->
+    <section id="screenQuiz" class="screen justify-between">
+      <div>
+        <!-- 進度條與題號 -->
+        <div class="mb-3">
+          <div class="flex items-center justify-between text-xs font-black text-[#8A6B5C] mb-1">
+            <span id="quizStepLabel" class="bg-[#FFE8ED] text-[#E6556B] px-2.5 py-0.5 rounded-full">第 1 / 5 題</span>
+            <span id="quizProgressPercent">20%</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#EFE2D6] rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-[#FF9EB1] to-[#FF6B86] rounded-full transition-all duration-300" style="width: 20%"></div>
+          </div>
+        </div>
+
+        <!-- 每頁專屬拍立得回憶相框 -->
+        <div class="polaroid-card mb-3.5">
+          <div class="polaroid-tape"></div>
+          <div id="quizPhotoFrame" class="relative rounded-xl overflow-hidden bg-[#FDF5EC] border border-[#F2DFD0] h-36 flex items-center justify-center cursor-pointer" title="點擊更換這頁的合照">
+            <img id="quizPhotoImg" src="" alt="回憶合照" class="hidden w-full h-full object-cover" />
+            <div id="quizPhotoPlaceholder" class="text-center px-3">
+              <div id="quizPhotoEmoji" class="text-2xl mb-1">🎞️</div>
+              <div class="text-xs font-black text-[#5C4033]">點擊放上我們甜蜜合照 💕</div>
+              <div class="text-[10px] font-bold text-[#8A6B5C] mt-0.5">（可單獨更換這頁回憶照片）</div>
+            </div>
+            <span class="absolute bottom-1.5 right-1.5 bg-white/90 text-[#5C4033] text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm border border-[#EED9C8]">
+              📷 換照片
+            </span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between text-xs font-black text-[#5C4033] px-1">
+            <span id="quizPhotoCaption">♥ 我們的第一張底片合照</span>
+            <span id="quizMemoryTag" class="text-[10px] text-[#FF6B86]">MEMORY #1</span>
+          </div>
+        </div>
+
+        <!-- 題目卡片 -->
+        <div class="bg-[#FFFDF9] border-2 border-[#EED9C8] rounded-3xl p-4 shadow-sm mb-3">
+          <h2 id="questionTitle" class="text-[16.5px] font-black text-[#5C4033] leading-snug"></h2>
+        </div>
+
+        <!-- 選項列表 -->
+        <div id="optionsContainer" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <!-- 底部導航按鈕 -->
+      <div class="mt-4 pt-2 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button" class="btn-secondary text-sm px-4">
+          ← 上一題
+        </button>
+        <button id="btnNext" type="button" class="btn-primary text-sm flex-1">
+          下一題 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：考官手寫簽名畫押區 ==================== -->
+    <section id="screenSignature" class="screen justify-between">
+      <div>
+        <div class="text-center mb-3">
+          <span class="inline-block bg-[#FFE8ED] text-[#E6556B] text-xs font-black px-3 py-1 rounded-full mb-1">
+            最後關卡・儀式感拉滿
+          </span>
+          <h2 class="text-xl font-black text-[#5C4033]">考官簽字畫押區</h2>
+          <p class="text-xs text-[#8A6B5C] mt-0.5 font-bold">
+            請包子考官用手指在下方白色簽名板親筆簽名確認 ✨
+          </p>
+        </div>
+
+        <!-- 手寫簽名板 -->
+        <div class="signature-box shadow-inner mb-2.5">
+          <canvas id="signatureCanvas" class="w-full h-44 block cursor-crosshair"></canvas>
+          <div id="signaturePlaceholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-[#C8B2A4]">
+            <span class="text-2xl mb-1">✍️</span>
+            <span class="text-sm font-black">考官簽名處（包子）</span>
+            <span class="text-xs font-bold">請在此處滑動手指簽名</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end mb-3">
+          <button id="btnClearSig" type="button" class="text-xs font-black text-[#8A6B5C] bg-white border border-[#E2D2C6] px-3.5 py-1.5 rounded-full active:scale-95 transition">
+            🔄 重簽
+          </button>
+        </div>
+
+        <!-- 受檢人預先簽名資訊 -->
+        <div class="bg-[#FFFDF9] border-2 border-[#EED9C8] rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-[#8A6B5C] font-bold">受檢人簽名（陳波波）</div>
+            <div class="text-lg font-black text-[#5C4033] mt-0.5">陳波波 ❤️</div>
+            <div class="text-xs text-[#8A6B5C] font-bold mt-0.5">日期：2026 年 12 月 7 日</div>
+          </div>
+          <div class="official-stamp">
+            無條件服從<br />終身保固章
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部按鈕 -->
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <button id="btnBackToQuiz" type="button" class="btn-secondary text-sm px-4">
+          ← 回上一步
+        </button>
+        <button id="btnGenerateCert" type="button" class="btn-primary text-sm flex-1">
+          完成簽約，生成 99 天認證書 🎉
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 4：最終認證書結果頁 ==================== -->
+    <section id="screenCertificate" class="screen justify-between">
+      <div>
+        <div class="text-center mb-2.5">
+          <span class="inline-block bg-[#FFE8ED] text-[#E6556B] text-xs font-black px-3 py-1 rounded-full">
+            🎉 Tempo House 99 天續約成功認證書 🎉
+          </span>
+        </div>
+
+        <!-- 正式認證書卡片 -->
+        <div id="certificateCard" class="certificate-frame p-2.5">
+          <div class="certificate-inner p-3.5">
+            <div class="text-center border-b border-dashed border-[#EED9C8] pb-2.5 mb-2.5">
+              <div class="text-[11px] font-black tracking-widest text-[#C9586C]">
+                ♥ TEMPO HOUSE 獨家認證 ♥
+              </div>
+              <h2 class="text-lg font-black text-[#5C4033] mt-0.5">
+                Tempo House 99 天續約成功認證書
+              </h2>
+              <p class="text-[11px] text-[#8A6B5C] mt-0.5 font-bold">
+                本問卷最終解釋權歸陳波波所有！
+              </p>
+            </div>
+
+            <!-- 認證書合照框 -->
+            <div class="mb-2.5">
+              <div id="certPhotoFrame" class="relative rounded-2xl overflow-hidden border-2 border-[#F4C4CE] bg-[#FDF5EC] h-40 flex items-center justify-center cursor-pointer" title="點擊更換認證書合照">
+                <img id="certPhotoImg" src="" alt="我們的夫妻臉合照" class="hidden w-full h-full object-cover" />
+                <div id="certPhotoPlaceholder" class="text-center px-3">
+                  <div class="text-2xl mb-1">💑✨</div>
+                  <div class="text-xs font-black text-[#5C4033]">點擊放上我們甜蜜合照 💕</div>
+                </div>
+                <span class="absolute bottom-1.5 right-1.5 bg-white/90 text-[#D84A63] text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm">
+                  📸 換一張
+                </span>
+              </div>
+              <div class="bg-[#FFF0F3] text-[#D84A63] text-[11px] font-black text-center py-1 rounded-b-xl -mt-1">
+                ♥ 官方認證超有夫妻臉情侶照 ♥
+              </div>
+            </div>
+
+            <!-- 5 題考官勾選結果總覽 -->
+            <div class="bg-[#FDF8F2] rounded-2xl p-2.5 border border-[#EFE2D6] mb-2.5">
+              <div class="text-xs font-black text-[#6E5648] mb-1.5 flex items-center justify-between">
+                <span>📝 包子考官評鑑紀錄摘要</span>
+                <span class="text-[#E6556B]">100 分滿分</span>
+              </div>
+              <ul id="summaryList" class="space-y-1.5 text-xs text-[#5C4033]"></ul>
+            </div>
+
+            <!-- 雙方簽名與日期欄 -->
+            <div class="grid grid-cols-2 gap-2 pt-1 items-end">
+              <div class="bg-white rounded-xl p-2 border border-[#EFE2D6] text-center">
+                <div class="text-[10px] font-bold text-[#8A6B5C] mb-1">考官簽名處（包子）</div>
+                <img id="certSignatureImg" src="" alt="包子考官簽名" class="h-11 mx-auto object-contain" />
+              </div>
+              <div class="bg-white rounded-xl p-2 border border-[#EFE2D6] text-center flex flex-col justify-between h-full">
+                <div class="text-[10px] font-bold text-[#8A6B5C]">受檢人簽名（陳波波）</div>
+                <div class="text-sm font-black text-[#5C4033] my-1">陳波波 ❤️</div>
+                <div class="text-[10px] font-bold text-[#8A6B5C]">2026 年 12 月 7 日</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕 -->
+      <div class="mt-3 flex flex-col gap-2">
+        <button id="btnDownloadCertImg" type="button" class="btn-primary w-full text-sm flex items-center justify-center gap-1.5">
+          <span>💾 一鍵儲存認證書圖片</span>
+        </button>
+        <div class="flex items-center justify-center gap-2.5">
+          <button id="btnCelebrateMore" type="button" class="btn-secondary text-sm flex-1 text-[#D84A63] border-[#F4B5C2]">
+            再放愛心煙火 🎆
+          </button>
+          <button id="btnRestart" type="button" class="btn-secondary text-sm px-4">
+            重新測驗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部裝飾條 -->
+    <footer class="vine-border-bottom px-4 py-2 text-center text-[11px] font-black text-[#9C8274]">
+      包子 ♥ 陳波波 ・ 99 Days &amp; Forever
+    </footer>
+  </main>
+
+  <script>
+    // ==================== 問卷題庫資料 ====================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        photoEmoji: '🎞️',
+        photoCaption: '♥ 我們的第一張底片合照，笑眼超同步',
+        question: '1. 請問您對陳波波這 99 天來的「整體表現與服務態度」評分為何？',
+        options: [
+          { key: 'A', text: '非常滿意', toast: '收到考官肯定！陳波波繼續保持滿分服務！✨' },
+          { key: 'B', text: '超級滿意', toast: '超級滿意達成！嘴角已經上揚到太陽穴了！😆' },
+          { key: 'C', text: '滿意到不行', toast: '滿意到不行～這 99 天每天都很幸福！🥰' },
+          { key: 'D', text: '以上皆是，陳波波簡直是男友界的天花板', toast: '考官眼光太精準了！直接頒發天花板認證！🏆' }
+        ]
+      },
+      {
+        id: 2,
+        photoEmoji: '🤗',
+        photoCaption: '♥ 靠在一起的日常，是包子的專屬避風港',
+        question: '2. 關於陳波波平時的「情緒價值提供與脾氣穩定度」，包子的評價是？',
+        options: [
+          { key: 'A', text: '脾氣超穩定，隨時提供滿滿情緒價值，簡直是包子的專屬避風港', toast: '專屬避風港 24 小時全年無休為包子開放！⚓' },
+          { key: 'B', text: '表現優異，每次只要有陳波波在，包子的心情就會自動變好', toast: '讓包子開心就是陳波波最大的超能力！☀️' },
+          { key: 'C', text: '滿分！就算算課業算到頭大，對包子永遠還是溫柔到爆', toast: '算題算到頭大沒關係，看到包子瞬間滿血復活！💪' }
+        ]
+      },
+      {
+        id: 3,
+        photoEmoji: '🪄',
+        photoCaption: '♥ 魔法約會日，一起搞怪一起大笑',
+        question: '3. 關於陳波波平時的「皮蛋程度與自我檢討」，包子認為他有做到「乖巧聽話」嗎？',
+        options: [
+          { key: 'A', text: '平常雖然很皮，但關鍵時刻都有乖巧聽話，表現尚可', toast: '關鍵時刻絕對靠得住，這點陳波波有自信！🫡' },
+          { key: 'B', text: '雖然很愛惹包子笑也很愛皮，但看在他態度誠懇的份上給通過', toast: '謝謝考官大人網開一面，以後繼續逗妳笑！😂' },
+          { key: 'C', text: '聽話度待提升，罰陳波波以後每次約會要無條件聽話一次', toast: '收到考官指令！陳波波已將此條列為最高機密執行 💕' }
+        ]
+      },
+      {
+        id: 4,
+        photoEmoji: '🪞',
+        photoCaption: '♥ 魔鏡魔鏡～誰是世界上最可愛的包子？',
+        question: '4. 「如果包子跟《訊號與系統》課本同時掉進水裡」，包子認為陳波波會怎麼做？',
+        options: [
+          { key: 'A', text: '直接抱緊包子，課本拿去淹水沒關係', toast: '傅立葉轉換哪有包子重要！課本再買就有，包子只有一個！🌊' },
+          { key: 'B', text: '遊過去把包子撈起來順便把課本扔得更遠', toast: '這題根本不用猶豫，把課本扔遠一點才不會妨礙抱包子！🏊‍♂️' },
+          { key: 'C', text: '根本不用想，包子永遠是陳波波世界裡的第一優先', toast: '真理無誤！包子的優先權永遠是系統最高等級！👑' }
+        ]
+      },
+      {
+        id: 5,
+        photoEmoji: '💍',
+        photoCaption: '♥ 99 天最甜回憶，準備續約一輩子！',
+        question: '5. 請問包子是否同意與陳波波無條件「續約下一個 99 天（乃至一輩子）」？',
+        options: [
+          { key: 'A', text: '當然可以！', toast: '愛心煙火大爆發！續約成功，準備邁向一輩子！🎆' },
+          { key: 'B', text: '一定可以！', toast: '太幸福啦！下一個 99 天也請包子多多指教！💖' },
+          { key: 'C', text: '簽字畫押，這輩子被陳波波死死套牢了', toast: '合約正式成立！這輩子都別想跑掉囉！💍' }
+        ]
+      }
+    ];
+
+    // ==================== 狀態管理 ====================
+    let currentQuestionIndex = 0;
+    const userAnswers = new Array(QUIZ_DATA.length).fill(null);
+    let toastTimer = null;
+    let hasDrawnSignature = false;
+
+    // 7 個拍立得槽位：0=封面, 1..5=第1~5題, 6=最終認證書
+    const pagePhotos = new Array(7).fill(null);
+    let pendingSinglePhotoSlot = 0;
+
+    // ==================== DOM 快取 ====================
+    const screens = {
+      welcome: document.getElementById('screenWelcome'),
+      quiz: document.getElementById('screenQuiz'),
+      signature: document.getElementById('screenSignature'),
+      certificate: document.getElementById('screenCertificate')
+    };
+
+    const toastBanner = document.getElementById('toastBanner');
+    const toastIcon = document.getElementById('toastIcon');
+    const toastText = document.getElementById('toastText');
+    const petSpeechBubble = document.getElementById('petSpeechBubble');
+    const grassStage = document.getElementById('grassStage');
+    const totoroWalker = document.getElementById('totoroWalker');
+    const svgWalkSide = document.getElementById('svgWalkSide');
+    const svgTurnFront = document.getElementById('svgTurnFront');
+
+    function showScreen(targetKey) {
+      Object.values(screens).forEach((el) => el.classList.remove('active'));
+      screens[targetKey].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message, icon = '💖') {
+      toastIcon.textContent = icon;
+      toastText.textContent = message;
+      toastBanner.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.remove('show');
+      }, 2800);
+    }
+
+    // ==================== 粒子特效（愛心與星星） ====================
+    function spawnParticles(count = 10, originX = null, originY = null, customPool = null) {
+      const emojis = customPool || ['💖', '💗', '💕', '🥟', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.fontSize = `${16 + Math.floor(Math.random() * 12)}px`;
+
+        const startX = originX !== null
+          ? originX + (Math.random() * 90 - 45)
+          : Math.random() * (window.innerWidth - 40) + 20;
+        const startY = originY !== null
+          ? originY + (Math.random() * 40 - 20)
+          : window.innerHeight * (0.45 + Math.random() * 0.35);
+
+        el.style.left = `${Math.max(12, Math.min(window.innerWidth - 24, startX))}px`;
+        el.style.top = `${startY}px`;
+        el.style.animationDuration = `${1.1 + Math.random() * 0.7}s`;
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    }
+
+    // ==================== 龍貓捧包子散步 + 點擊轉頭冒愛心（2 秒後繼續走） ====================
+    const TOTORO_QUOTES = [
+      '就很喜歡很喜歡林波波啊 💕',
+      '沒有抱抱會哭哭喔 哼的那種喔 🥺',
+      '嘻嘻嘻嘻嘻嘻喜歡波波 💖',
+      '都沒有親親啊 😗',
+      '哼哼哼 😤💕'
+    ];
+    let quoteIndex = 0;
+    let walkerX = 12;
+    let walkerDir = 1; // 1 = 向右走, -1 = 向左走
+    let isWalkerPaused = false;
+    let resumeWalkTimer = null;
+
+    function updateWalkerTransform() {
+      totoroWalker.style.transform = `translateX(${walkerX}px)`;
+      if (!isWalkerPaused) {
+        svgWalkSide.style.transform = walkerDir === 1 ? 'scaleX(1)' : 'scaleX(-1)';
+      }
+    }
+
+    function walkLoop() {
+      if (!isWalkerPaused && grassStage) {
+        const stageWidth = grassStage.clientWidth || 340;
+        const walkerWidth = 96;
+        const maxWalkX = Math.max(20, stageWidth - walkerWidth - 12);
+
+        walkerX += walkerDir * 1.15;
+        if (walkerX >= maxWalkX) {
+          walkerX = maxWalkX;
+          walkerDir = -1;
+        } else if (walkerX <= 12) {
+          walkerX = 12;
+          walkerDir = 1;
+        }
+        updateWalkerTransform();
+      }
+      requestAnimationFrame(walkLoop);
+    }
+
+    function triggerTotoroTurnAndLove(customText = null, emitHearts = true) {
+      isWalkerPaused = true;
+      totoroWalker.classList.add('is-paused');
+      svgWalkSide.classList.add('hidden');
+      svgTurnFront.classList.remove('hidden');
+
+      const chosenLine = customText || TOTORO_QUOTES[quoteIndex % TOTORO_QUOTES.length];
+      if (!customText) {
+        quoteIndex++;
+      }
+
+      petSpeechBubble.textContent = chosenLine;
+      petSpeechBubble.classList.add('highlight');
+
+      if (emitHearts) {
+        const rect = totoroWalker.getBoundingClientRect();
+        spawnParticles(14, rect.left + rect.width / 2, rect.top + 16, ['💖', '💗', '💕', '❤️', '✨']);
+      }
+
+      if (resumeWalkTimer) clearTimeout(resumeWalkTimer);
+      resumeWalkTimer = setTimeout(() => {
+        isWalkerPaused = false;
+        totoroWalker.classList.remove('is-paused');
+        svgTurnFront.classList.add('hidden');
+        svgWalkSide.classList.remove('hidden');
+        petSpeechBubble.classList.remove('highlight');
+        petSpeechBubble.textContent = '龍貓繼續捧著包子散步中～ 🐾🥟';
+        updateWalkerTransform();
+      }, 2000);
+    }
+
+    totoroWalker.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerTotoroTurnAndLove(null, true);
+    });
+
+    totoroWalker.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerTotoroTurnAndLove(null, true);
+      }
+    });
+
+    requestAnimationFrame(walkLoop);
+
+    function triggerPetsCelebrate(customText = null) {
+      triggerTotoroTurnAndLove(customText, false);
+    }
+
+    // ==================== 全螢幕手指滑動 / 點擊畫愛心魔法特效 ====================
+    let lastTrailTime = 0;
+    function handleHeartTrail(clientX, clientY) {
+      const now = Date.now();
+      if (now - lastTrailTime < 55) return;
+      lastTrailTime = now;
+
+      const trailHearts = ['💖', '💕', '💗', '✨', '🌸'];
+      const el = document.createElement('div');
+      el.className = 'floating-particle';
+      el.textContent = trailHearts[Math.floor(Math.random() * trailHearts.length)];
+      el.style.fontSize = `${14 + Math.floor(Math.random() * 10)}px`;
+      el.style.left = `${clientX}px`;
+      el.style.top = `${clientY}px`;
+      el.style.animationDuration = '1.05s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    document.addEventListener('touchmove', (e) => {
+      if (e.target && e.target.id === 'signatureCanvas') return;
+      if (e.touches && e.touches[0]) {
+        handleHeartTrail(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    let isMouseDown = false;
+    document.addEventListener('mousedown', () => { isMouseDown = true; });
+    document.addEventListener('mouseup', () => { isMouseDown = false; });
+    document.addEventListener('mousemove', (e) => {
+      if (!isMouseDown) return;
+      if (e.target && e.target.id === 'signatureCanvas') return;
+      handleHeartTrail(e.clientX, e.clientY);
+    });
+
+    // ==================== 照片匯入與 7 個拍立得相框管理 ====================
+    function updateWelcomePhotoUI() {
+      const img = document.getElementById('welcomePhotoImg');
+      const placeholder = document.getElementById('welcomePhotoPlaceholder');
+      if (pagePhotos[0]) {
+        img.src = pagePhotos[0];
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function updateQuizPhotoUI() {
+      const slotIndex = currentQuestionIndex + 1;
+      const q = QUIZ_DATA[currentQuestionIndex];
+      const img = document.getElementById('quizPhotoImg');
+      const placeholder = document.getElementById('quizPhotoPlaceholder');
+
+      document.getElementById('quizPhotoEmoji').textContent = q.photoEmoji;
+      document.getElementById('quizPhotoCaption').textContent = q.photoCaption;
+      document.getElementById('quizMemoryTag').textContent = `MEMORY #${slotIndex}`;
+
+      if (pagePhotos[slotIndex]) {
+        img.src = pagePhotos[slotIndex];
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function updateCertPhotoUI() {
+      const img = document.getElementById('certPhotoImg');
+      const placeholder = document.getElementById('certPhotoPlaceholder');
+      const chosen = pagePhotos[6] || pagePhotos[0] || pagePhotos[5];
+      if (chosen) {
+        img.src = chosen;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('batchPhotoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      let loadedCount = 0;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          if (idx < pagePhotos.length) {
+            pagePhotos[idx] = dataUrl;
+          }
+          loadedCount++;
+          if (loadedCount === files.length) {
+            for (let s = 0; s < pagePhotos.length; s++) {
+              if (!pagePhotos[s]) {
+                pagePhotos[s] = pagePhotos[s % files.length];
+              }
+            }
+            updateWelcomePhotoUI();
+            const badge = document.getElementById('photoCountBadge');
+            badge.textContent = `✨ 成功匯入 ${files.length} 張甜蜜合照！每一頁拍立得都放好囉～`;
+            badge.classList.remove('hidden');
+            document.getElementById('batchUploadBtnText').textContent = '重新選擇合照';
+            triggerPetsCelebrate('哇～每張合照都超甜超有夫妻臉！💑');
+            spawnParticles(16);
+            showToast(`已匯入 ${files.length} 張合照並自動分配到每一頁！📸`, '💑');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    const singlePhotoInput = document.getElementById('singlePhotoInput');
+    document.getElementById('welcomePhotoBox').addEventListener('click', () => {
+      pendingSinglePhotoSlot = 0;
+      singlePhotoInput.click();
+    });
+
+    document.getElementById('quizPhotoFrame').addEventListener('click', () => {
+      pendingSinglePhotoSlot = currentQuestionIndex + 1;
+      singlePhotoInput.click();
+    });
+
+    document.getElementById('certPhotoFrame').addEventListener('click', () => {
+      pendingSinglePhotoSlot = 6;
+      singlePhotoInput.click();
+    });
+
+    singlePhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pagePhotos[pendingSinglePhotoSlot] = ev.target.result;
+        if (pendingSinglePhotoSlot === 0) updateWelcomePhotoUI();
+        else if (pendingSinglePhotoSlot === 6) updateCertPhotoUI();
+        else updateQuizPhotoUI();
+
+        triggerPetsCelebrate('換上這張照片也太可愛了吧！😍');
+        spawnParticles(12);
+        showToast('已更新這一頁的拍立得合照！📸', '💖');
+      };
+      reader.readAsDataURL(file);
+      singlePhotoInput.value = '';
+    });
+
+    // ==================== 渲染問卷題目 ====================
+    function renderQuestion() {
+      const q = QUIZ_DATA[currentQuestionIndex];
+      const total = QUIZ_DATA.length;
+      const stepNum = currentQuestionIndex + 1;
+      const percent = Math.round((stepNum / total) * 100);
+
+      document.getElementById('quizStepLabel').textContent = `第 ${stepNum} / ${total} 題`;
+      document.getElementById('quizProgressPercent').textContent = `${percent}%`;
+      document.getElementById('quizProgressBar').style.width = `${percent}%`;
+      document.getElementById('questionTitle').textContent = q.question;
+
+      updateQuizPhotoUI();
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const selectedIdx = userAnswers[currentQuestionIndex];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card ${selectedIdx === idx ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span class="option-badge">${opt.key}</span>
+          <span class="text-[13.5px] font-extrabold text-[#5C4033] leading-snug pt-0.5">${opt.text}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          userAnswers[currentQuestionIndex] = idx;
+          renderQuestion();
+          showToast(opt.toast, currentQuestionIndex === 4 ? '🎆' : '💖');
+          triggerPetsCelebrate(currentQuestionIndex === 4 ? '續約成功！愛心大爆發！🎆' : '收到考官指令！太喜歡包子了 💕');
+
+          const rect = btn.getBoundingClientRect();
+          spawnParticles(currentQuestionIndex === 4 ? 22 : 10, rect.left + rect.width / 2, rect.top);
+
+          setTimeout(() => {
+            if (currentQuestionIndex < QUIZ_DATA.length - 1) {
+              currentQuestionIndex++;
+              renderQuestion();
+            } else {
+              showScreen('signature');
+              resizeSignatureCanvas();
+              triggerPetsCelebrate('請包子考官親筆簽名畫押囉～✍️');
+            }
+          }, 760);
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+
+      btnPrev.style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+      btnNext.textContent = currentQuestionIndex === total - 1 ? '前往簽名畫押 ✍️' : '下一題 →';
+    }
+
+    // ==================== 觸控手寫簽名板 ====================
+    const canvas = document.getElementById('signatureCanvas');
+    const ctx = canvas.getContext('2d');
+    const sigPlaceholder = document.getElementById('signaturePlaceholder');
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizeSignatureCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const tempData = hasDrawnSignature ? canvas.toDataURL() : null;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = '#5C4033';
+
+      if (tempData) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = tempData;
+      }
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDrawing(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getPointerPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      hasDrawnSignature = true;
+      sigPlaceholder.style.display = 'none';
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    window.addEventListener('mouseup', stopDrawing);
+
+    canvas.addEventListener('touchstart', startDrawing, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', stopDrawing);
+
+    document.getElementById('btnClearSig').addEventListener('click', () => {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      hasDrawnSignature = false;
+      sigPlaceholder.style.display = 'flex';
+      showToast('已清除簽名板，請考官重簽～', '✍️');
+    });
+
+    // ==================== 生成認證書邏輯 ====================
+    function buildCertificate() {
+      const summaryList = document.getElementById('summaryList');
+      summaryList.innerHTML = '';
+
+      const shortLabels = [
+        '1. 整體表現與服務',
+        '2. 情緒價值與脾氣',
+        '3. 乖巧聽話程度',
+        '4. 訊號與系統落水題',
+        '5. 續約下一個 99 天'
+      ];
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const chosenIdx = userAnswers[idx] !== null ? userAnswers[idx] : 0;
+        const chosenOpt = q.options[chosenIdx];
+        const li = document.createElement('li');
+        li.className = 'bg-white px-2.5 py-1.5 rounded-xl border border-[#F0E4D8]';
+        li.innerHTML = `
+          <div class="font-extrabold text-[#8A6B5C] text-[10.5px]">${shortLabels[idx]}</div>
+          <div class="font-black text-[#5C4033] mt-0.5">✅ ${chosenOpt.key}. ${chosenOpt.text}</div>
+        `;
+        summaryList.appendChild(li);
+      });
+
+      document.getElementById('certSignatureImg').src = canvas.toDataURL('image/png');
+      updateCertPhotoUI();
+    }
+
+    // ==================== 導航按鈕事件 ====================
+    document.getElementById('btnStart').addEventListener('click', () => {
+      currentQuestionIndex = 0;
+      renderQuestion();
+      showScreen('quiz');
+      triggerPetsCelebrate('考場正式開始！請包子考官作答 📝');
+      spawnParticles(12);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (userAnswers[currentQuestionIndex] === null) {
+        showToast('包子考官還沒勾選答案喔！請先選一個～', '🐾');
+        triggerPetsCelebrate('考官要先選一個選項才能下一題喔～');
+        return;
+      }
+      if (currentQuestionIndex < QUIZ_DATA.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showScreen('signature');
+        resizeSignatureCanvas();
+        triggerPetsCelebrate('請包子考官親筆簽名畫押囉～✍️');
+      }
+    });
+
+    document.getElementById('btnBackToQuiz').addEventListener('click', () => {
+      currentQuestionIndex = QUIZ_DATA.length - 1;
+      renderQuestion();
+      showScreen('quiz');
+    });
+
+    document.getElementById('btnGenerateCert').addEventListener('click', () => {
+      if (!hasDrawnSignature) {
+        showToast('請包子考官先在白色框框裡簽名畫押喔！✍️', '⚠️');
+        triggerPetsCelebrate('還沒簽名呢～快在框框裡畫押吧！✍️');
+        return;
+      }
+      buildCertificate();
+      showScreen('certificate');
+      triggerPetsCelebrate('🎉 恭喜續約成功！99 天快樂！🎉');
+      spawnParticles(32);
+      showToast('恭喜續約成功！可一鍵儲存這張認證書圖片！🎉', '🎆');
+    });
+
+    document.getElementById('btnCelebrateMore').addEventListener('click', () => {
+      triggerPetsCelebrate('就很喜歡很喜歡林波波啊 💕');
+      spawnParticles(28);
+    });
+
+    // ==================== 一鍵儲存認證書 PNG 圖片（含合照、5 題紀錄與簽名） ====================
+    document.getElementById('btnDownloadCertImg').addEventListener('click', () => {
+      const chosenPhotoData = pagePhotos[6] || pagePhotos[0] || pagePhotos[5];
+
+      const renderAndDownload = (photoImgEl = null) => {
+        const outCanvas = document.createElement('canvas');
+        const W = 900;
+        const H = photoImgEl ? 1620 : 1320;
+        outCanvas.width = W;
+        outCanvas.height = H;
+        const c = outCanvas.getContext('2d');
+
+        // 奶油暖色背景與雙層外框
+        c.fillStyle = '#FDF6EC';
+        c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#E7C4B2';
+        c.lineWidth = 10;
+        c.strokeRect(28, 28, W - 56, H - 56);
+
+        c.setLineDash([12, 8]);
+        c.strokeStyle = '#F4B5C2';
+        c.lineWidth = 4;
+        c.strokeRect(46, 46, W - 92, H - 92);
+        c.setLineDash([]);
+
+        // 抬頭
+        c.fillStyle = '#C9586C';
+        c.font = '900 24px sans-serif';
+        c.textAlign = 'center';
+        c.fillText('♥ TEMPO HOUSE 獨家認證 ♥', W / 2, 102);
+
+        c.fillStyle = '#5C4033';
+        c.font = '900 40px sans-serif';
+        c.fillText('Tempo House 99 天續約成功認證書', W / 2, 158);
+
+        c.fillStyle = '#8A6B5C';
+        c.font = '700 21px sans-serif';
+        c.fillText('本問卷最終解釋權歸陳波波所有！', W / 2, 198);
+
+        let curY = 236;
+
+        // 若有上傳合照，一併繪製在認證書上方
+        if (photoImgEl) {
+          const boxX = 72;
+          const boxW = W - 144;
+          const boxH = 290;
+          c.fillStyle = '#FFFFFF';
+          c.strokeStyle = '#F4C4CE';
+          c.lineWidth = 4;
+          c.beginPath();
+          c.roundRect(boxX, curY, boxW, boxH, 20);
+          c.fill();
+          c.stroke();
+
+          c.save();
+          c.beginPath();
+          c.roundRect(boxX + 6, curY + 6, boxW - 12, boxH - 12, 16);
+          c.clip();
+          const scale = Math.max((boxW - 12) / photoImgEl.width, (boxH - 12) / photoImgEl.height);
+          const drawW = photoImgEl.width * scale;
+          const drawH = photoImgEl.height * scale;
+          const drawX = boxX + 6 + ((boxW - 12) - drawW) / 2;
+          const drawY = curY + 6 + ((boxH - 12) - drawH) / 2;
+          c.drawImage(photoImgEl, drawX, drawY, drawW, drawH);
+          c.restore();
+
+          curY += boxH + 22;
+        }
+
+        // 5 題勾選紀錄
+        const shortLabels = [
+          '1. 整體表現與服務態度',
+          '2. 情緒價值與脾氣穩定度',
+          '3. 乖巧聽話程度檢討',
+          '4. 訊號與系統課本落水題',
+          '5. 續約下一個 99 天（乃至一輩子）'
+        ];
+
+        QUIZ_DATA.forEach((q, idx) => {
+          const chosenIdx = userAnswers[idx] !== null ? userAnswers[idx] : 0;
+          const chosenOpt = q.options[chosenIdx];
+
+          c.fillStyle = '#FFFDF9';
+          c.strokeStyle = '#EED9C8';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.roundRect(72, curY, W - 144, 130, 20);
+          c.fill();
+          c.stroke();
+
+          c.textAlign = 'left';
+          c.fillStyle = '#8A6B5C';
+          c.font = '700 20px sans-serif';
+          c.fillText(shortLabels[idx], 98, curY + 42);
+
+          c.fillStyle = '#5C4033';
+          c.font = '900 23px sans-serif';
+          const answerLine = `✅ ${chosenOpt.key}. ${chosenOpt.text}`;
+          c.fillText(answerLine.length > 29 ? answerLine.slice(0, 29) + '…' : answerLine, 98, curY + 90);
+
+          curY += 148;
+        });
+
+        // 底部簽名欄
+        const sigBoxY = curY + 14;
+        c.fillStyle = '#FFFFFF';
+        c.strokeStyle = '#EFE2D6';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.roundRect(72, sigBoxY, 365, 190, 20);
+        c.fill();
+        c.stroke();
+
+        c.beginPath();
+        c.roundRect(463, sigBoxY, 365, 190, 20);
+        c.fill();
+        c.stroke();
+
+        c.textAlign = 'center';
+        c.fillStyle = '#8A6B5C';
+        c.font = '700 20px sans-serif';
+        c.fillText('考官簽名處（包子）', 254, sigBoxY + 38);
+        c.fillText('受檢人簽名（陳波波）', 645, sigBoxY + 38);
+
+        c.drawImage(canvas, 100, sigBoxY + 50, 308, 125);
+
+        c.fillStyle = '#5C4033';
+        c.font = '900 32px sans-serif';
+        c.fillText('陳波波 ❤️', 645, sigBoxY + 112);
+
+        c.fillStyle = '#8A6B5C';
+        c.font = '700 20px sans-serif';
+        c.fillText('日期：2026 年 12 月 7 日', 645, sigBoxY + 162);
+
+        const link = document.createElement('a');
+        link.download = 'TempoHouse_包子99天滿意度認證書.png';
+        link.href = outCanvas.toDataURL('image/png');
+        link.click();
+        showToast('已儲存認證書圖片！快去相簿查看吧 💾', '🎉');
+      };
+
+      if (chosenPhotoData) {
+        const img = new Image();
+        img.onload = () => renderAndDownload(img);
+        img.onerror = () => renderAndDownload(null);
+        img.src = chosenPhotoData;
+      } else {
+        renderAndDownload(null);
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      userAnswers.fill(null);
+      currentQuestionIndex = 0;
+      hasDrawnSignature = false;
+      sigPlaceholder.style.display = 'flex';
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      showScreen('welcome');
+      triggerPetsCelebrate('歡迎回來！再玩一次 99 天測驗吧～💕');
+    });
+
+    window.addEventListener('resize', () => {
+      if (screens.signature.classList.contains('active')) {
+        resizeSignatureCanvas();
+      }
+    });
+  </script>
+</body>
+</html>
